@@ -22,7 +22,7 @@ after a decision has been made and explained.
 
 ## Enforcement
 
-Report concerns to <sebastian.rousseau@gmail.com>. Reports are handled
+Report concerns through [GitHub private reporting](https://github.com/sebastienrousseau/commons/security/advisories/new). Reports are handled
 privately. Responses range from a request to change behaviour through to
 a permanent ban, depending on severity.
 
