@@ -47,7 +47,7 @@
 
 ```toml
 [dependencies]
-euxis-commons = "0.0.9"
+euxis-commons = "0.0.10"
 ```
 
 The default feature set (`full`) enables every module. Most consumers
@@ -55,7 +55,7 @@ want less:
 
 ```toml
 # Just the error type and the validator: no logging stack, no serde.
-euxis-commons = { version = "0.0.9", default-features = false, features = ["error", "validation"] }
+euxis-commons = { version = "0.0.10", default-features = false, features = ["error", "validation"] }
 ```
 
 ### Deprecated in 0.0.8
@@ -248,7 +248,7 @@ The crate builds on targets without 64-bit atomics, such as
 
 ## Minimum supported Rust version
 
-**1.89.0**, enforced by a dedicated CI job. Raising it happens only in
+**1.91.0**, enforced by a dedicated CI job. Raising it happens only in
 a release whose notes give the reason — see
 [`doc/MSRV-AND-DEPRECATION.md`](doc/MSRV-AND-DEPRECATION.md).
 

@@ -159,18 +159,15 @@ mod tests {
         assert_eq!(parse_duration("5s").unwrap(), Duration::from_secs(5));
         assert_eq!(parse_duration("2m").unwrap(), Duration::from_secs(120));
         assert_eq!(parse_duration("1h").unwrap(), Duration::from_secs(3600));
-        assert_eq!(parse_duration("1d").unwrap(), Duration::from_secs(86400));
+        assert_eq!(parse_duration("1d").unwrap(), Duration::from_hours(24));
     }
 
     #[test]
     fn test_parse_duration_compound() {
-        assert_eq!(
-            parse_duration("1h 30m").unwrap(),
-            Duration::from_secs(3600 + 1800)
-        );
+        assert_eq!(parse_duration("1h 30m").unwrap(), Duration::from_mins(90));
         assert_eq!(
             parse_duration("2d 6h 30m 500ms").unwrap(),
-            Duration::from_secs(2 * 86400 + 6 * 3600 + 30 * 60) + Duration::from_millis(500)
+            Duration::from_hours(2 * 24 + 6) + Duration::from_mins(30) + Duration::from_millis(500)
         );
         assert_eq!(
             parse_duration("  5s  200ms  ").unwrap(),
@@ -208,7 +205,7 @@ mod tests {
     #[test]
     fn test_format_duration_days() {
         // 2 days + 3 hours
-        let d = Duration::from_secs(2 * 86400 + 3 * 3600);
+        let d = Duration::from_hours(2 * 24 + 3);
         assert_eq!(format_duration(d), "2d 3h");
     }
 
